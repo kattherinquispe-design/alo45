@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables globales ── */
+:root {
+  --alo-green: #00983F;
+  --alo-green-dark: #007A32;
+  --alo-red: #E40721;
+  --alo-black: #1B1918;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Scrollbar personalizado ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--alo-green); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--alo-green-dark); }
+
+/* ── Animaciones ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,152,63,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(0,152,63,0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes count-up {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Clases utilitarias ── */
+.animate-fade-up    { animation: fadeInUp 0.5s ease forwards; }
+.animate-fade-down  { animation: fadeInDown 0.4s ease forwards; }
+.animate-slide-left { animation: slideInLeft 0.4s ease forwards; }
+.animate-float      { animation: float 3s ease-in-out infinite; }
+.animate-count      { animation: count-up 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* Delay helpers */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ── Cards con efecto hover ── */
+.card-hover {
+  transition: var(--transition);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,152,63,0.15);
+}
+
+/* ── Botón shimmer ── */
+.btn-shimmer {
+  background: linear-gradient(90deg, var(--alo-green) 0%, #00c450 50%, var(--alo-green) 100%);
+  background-size: 200% auto;
+  transition: var(--transition);
+}
+.btn-shimmer:hover {
+  background-position: right center;
+  box-shadow: 0 8px 25px rgba(0,152,63,0.4);
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.glass-dark {
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── Stats counter ── */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ── Table rows ── */
+.table-row-hover {
+  transition: background 0.15s ease;
+}
+.table-row-hover:hover {
+  background: rgba(0,152,63,0.04);
+}
+
+/* ── Badge glow ── */
+.badge-active {
+  box-shadow: 0 0 0 3px rgba(0,152,63,0.15);
+}
+.badge-danger {
+  box-shadow: 0 0 0 3px rgba(228,7,33,0.15);
+}
+
+/* ── Gradiente texto ── */
+.text-gradient-green {
+  background: linear-gradient(135deg, #00983F, #00c450);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Pulse ring (para elementos activos) ── */
+.pulse-ring {
+  animation: pulse-glow 2s infinite;
+}
+
+/* ── Sidebar / Nav activo ── */
+.nav-active {
+  position: relative;
+}
+.nav-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* ── Entrada de página ── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.page-enter-active {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* ── Input focus elegante ── */
+.input-elegant {
+  transition: var(--transition);
+  border: 1.5px solid #e5e7eb;
+}
+.input-elegant:focus {
+  border-color: var(--alo-green);
+  box-shadow: 0 0 0 3px rgba(0,152,63,0.1);
+  outline: none;
+}
+
+/* ── Hero strip mejorado ── */
+.hero-strip {
+  background: linear-gradient(135deg, #00983F 0%, #007A32 50%, #005a25 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-strip::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.hero-strip::after {
+  content: '';
+  position: absolute;
+  bottom: -60%;
+  left: -5%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
